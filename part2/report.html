@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Part II Results Report</title>
+<style>
+  @page { size: Letter; margin: 0.62in; }
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #17292d; background: #fff; font: 10pt/1.45 "Liberation Sans", sans-serif; }
+  header { border-top: 8px solid #146b68; padding: 18px 0 14px; border-bottom: 1px solid #c9d8d5; }
+  .eyebrow { color: #146b68; text-transform: uppercase; font-size: 8pt; font-weight: 700; letter-spacing: 1px; }
+  h1 { margin: 5px 0 4px; font-size: 24pt; line-height: 1.08; color: #15383b; }
+  .subtitle { color: #526669; font-size: 10pt; }
+  h2 { margin: 17px 0 7px; color: #146b68; font-size: 13pt; }
+  p { margin: 5px 0 9px; }
+  .metrics { margin: 13px 0 12px; }
+  .metric { margin: 5px 0; padding: 5px 8px; background: #edf5f3; border-left: 3px solid #146b68; }
+  .metric strong { font-size: 12pt; color: #15383b; }
+  .columns { display: block; }
+  .columns > section { margin-bottom: 12px; }
+  .result-row { margin: 6px 0; padding: 5px 8px; border-bottom: 1px solid #dce5e3; }
+  .small { color: #526669; font-size: 8.2pt; }
+  .callout { margin-top: 9px; padding: 8px 10px; background: #f2f6f5; border-left: 3px solid #dc8d43; }
+  footer { margin-top: 15px; padding-top: 7px; border-top: 1px solid #c9d8d5; color: #637477; font-size: 7.7pt; }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Part II · Evaluation Summary</div>
+  <h1>Off-Policy vs. On-Policy Distillation</h1>
+  <div class="subtitle">Qwen3-1.7B student · MATH-500 and IFEval · 30 November 2026</div>
+</header>
+<section class="metrics">
+  <div class="metric"><strong>MATH-500, 500 questions</strong>: original 71.45% · teacher 87.50% · SFT 74.45% (+3.00 pp) · OPD 76.35% (+4.90 pp)</div>
+</section>
+<section>
+  <h2>MATH-500 by difficulty</h2>
+  <p class="small">Pass@1 is the fraction of correct draws across four samples per question.</p>
+  <p class="result-row"><strong>Level 1 (n=43):</strong> Original 94.77% · Teacher 97.67% · SFT 95.93% · OPD 93.60%</p>
+  <p class="result-row"><strong>Level 2 (n=90):</strong> Original 84.17% · Teacher 97.22% · SFT 88.61% · OPD 89.44%</p>
+  <p class="result-row"><strong>Level 3 (n=105):</strong> Original 82.14% · Teacher 92.86% · SFT 84.05% · OPD 87.38%</p>
+  <p class="result-row"><strong>Level 4 (n=128):</strong> Original 71.48% · Teacher 89.26% · SFT 73.63% · OPD 78.52%</p>
+  <p class="result-row"><strong>Level 5 (n=134):</strong> Original 47.01% · Teacher 71.83% · SFT 51.31% · OPD 51.31%</p>
+  <p class="small">Across paired questions, SFT had more correct draws on 65, OPD on 82, and they tied on 353.</p>
+</section>
+<section>
+  <h2>IFEval pass@4 transitions</h2>
+  <p class="small">A prompt passes if at least one of its four draws passes. Each prompt is counted once per adapter.</p>
+  <p class="result-row"><strong>SFT:</strong> 409 retained · 11 lost · 13 gained · 108 still failing · 422/541 passed (78.00%)</p>
+  <p class="result-row"><strong>OPD:</strong> 407 retained · 13 lost · 13 gained · 108 still failing · 420/541 passed (77.63%)</p>
+  <p>SFT gains 13 prompts and loses 11 relative to the original, for a net increase of 2. OPD gains and loses 13 prompts each, leaving its total unchanged.</p>
+  <div class="callout"><b>Summary.</b> Both adapters improve overall MATH pass@1 over the original student, with OPD showing the larger aggregate gain. The per-level pattern is mixed: OPD is higher on levels 2–5, while SFT is higher on level 1. IFEval changes are modest at the pass@4 threshold.</div>
+  <h2>Interpretation</h2>
+  <p class="small">These are descriptive benchmark results from one trained adapter per method. No confidence intervals or significance tests are included, so small differences should not be treated as evidence of statistical significance.</p>
+</section>
+<footer>Source: project analysis output (analysis.json) and paired evaluation scores. MATH pass@1 is reported over four draws; IFEval transition counts use the pass@4 threshold.</footer>
+</body>
+</html>
